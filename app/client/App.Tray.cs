@@ -99,7 +99,10 @@ public sealed partial class App
             _trayReceiveState = state;
             RefreshTrayIcon();
         }
-        var text = "nekodrop — " + label;
+        // AirDrop off with nothing waiting is just the app, not a paused app.
+        var text = state == TrayReceiveState.Idle && Model.Air == "off"
+            ? "NekoDrop"
+            : "nekodrop — " + label;
         if (_tray.Text != text) { _tray.Text = text; _trayTextAt = now; }
     }
 
